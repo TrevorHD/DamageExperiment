@@ -641,8 +641,8 @@ summary(Mod_Surv1_CN)
 
 # Get hazard ratios and calculate 95% CI for full model
 summary(Mod_Surv1_CN)$coef[, 2]
-exp(summary(Mod_Surv1_CN)$coef[, 1] - summary(Mod_Surv1_CN)$coef[, 3])
-exp(summary(Mod_Surv1_CN)$coef[, 1] + summary(Mod_Surv1_CN)$coef[, 3])
+exp(summary(Mod_Surv1_CN)$coef[, 1] - 1.96*summary(Mod_Surv1_CN)$coef[, 3])
+exp(summary(Mod_Surv1_CN)$coef[, 1] + 1.96*summary(Mod_Surv1_CN)$coef[, 3])
 
 # Fit model without interaction term; interaction term is not significant, so drop it
 Mod_Surv2_CN <- coxme(Surv(ToD, Cens) ~ factor(Warmed) + factor(Treatment) + scale(DM_t) + (1|PlotID),
@@ -658,8 +658,8 @@ anova(Mod_Surv2_CN, Mod_Surv3_CN)
 
 # Get hazard ratios and calculate 95% CI for reduced model
 summary(Mod_Surv3_CN)$coef[, 2]
-exp(summary(Mod_Surv3_CN)$coef[, 1] - summary(Mod_Surv3_CN)$coef[, 3])
-exp(summary(Mod_Surv3_CN)$coef[, 1] + summary(Mod_Surv3_CN)$coef[, 3])
+exp(summary(Mod_Surv3_CN)$coef[, 1] - 1.96*summary(Mod_Surv3_CN)$coef[, 3])
+exp(summary(Mod_Surv3_CN)$coef[, 1] + 1.96*summary(Mod_Surv3_CN)$coef[, 3])
 
 # Examine diagnostics of reduced model
 # Note: hazard for treatment is mostly constant, but decreases near the end
@@ -690,8 +690,8 @@ summary(Mod_Surv1_CA)
 
 # Get hazard ratios and calculate 95% CI for full model
 summary(Mod_Surv1_CA)$coef[, 2]
-exp(summary(Mod_Surv1_CA)$coef[, 1] - summary(Mod_Surv1_CA)$coef[, 3])
-exp(summary(Mod_Surv1_CA)$coef[, 1] + summary(Mod_Surv1_CA)$coef[, 3])
+exp(summary(Mod_Surv1_CA)$coef[, 1] - 1.96*summary(Mod_Surv1_CA)$coef[, 3])
+exp(summary(Mod_Surv1_CA)$coef[, 1] + 1.96*summary(Mod_Surv1_CA)$coef[, 3])
 
 # Fit model without interaction term; interaction term is significant, so keep it
 Mod_Surv2_CA <- coxme(Surv(ToD, Cens) ~ factor(Warmed) + factor(Treatment) + scale(DM_t) + (1|PlotID),
@@ -707,8 +707,8 @@ anova(Mod_Surv1_CA, Mod_Surv3_CA)
 
 # Get hazard ratios and calculate 95% CI for reduced model
 summary(Mod_Surv3_CA)$coef[, 2]
-exp(summary(Mod_Surv3_CA)$coef[, 1] - summary(Mod_Surv3_CA)$coef[, 3])
-exp(summary(Mod_Surv3_CA)$coef[, 1] + summary(Mod_Surv3_CA)$coef[, 3])
+exp(summary(Mod_Surv3_CA)$coef[, 1] - 1.96*summary(Mod_Surv3_CA)$coef[, 3])
+exp(summary(Mod_Surv3_CA)$coef[, 1] + 1.96*summary(Mod_Surv3_CA)$coef[, 3])
 
 # Examine diagnostics of reduced model; looks good
 cox.zph(Mod_Surv3_CA)
@@ -728,8 +728,8 @@ summary(Mod_Surv4_CA)
 
 # Get hazard ratios and calculate 95% CI for full model
 summary(Mod_Surv4_CA)$coef[, 2]
-exp(summary(Mod_Surv4_CA)$coef[, 1] - summary(Mod_Surv4_CA)$coef[, 3])
-exp(summary(Mod_Surv4_CA)$coef[, 1] + summary(Mod_Surv4_CA)$coef[, 3])
+exp(summary(Mod_Surv4_CA)$coef[, 1] - 1.96*summary(Mod_Surv4_CA)$coef[, 3])
+exp(summary(Mod_Surv4_CA)$coef[, 1] + 1.96*summary(Mod_Surv4_CA)$coef[, 3])
 
 # Fit model without interaction term; interaction term is not significant, so drop it
 Mod_Surv5_CA <- coxme(Surv(ToD, Cens) ~ factor(Warmed) + factor(Treatment) + scale(DM_t) + (1|PlotID),
@@ -745,8 +745,8 @@ anova(Mod_Surv5_CA, Mod_Surv6_CA)
 
 # Get hazard ratios and calculate 95% CI for reduced model
 summary(Mod_Surv6_CA)$coef[, 2]
-exp(summary(Mod_Surv6_CA)$coef[, 1] - summary(Mod_Surv6_CA)$coef[, 3])
-exp(summary(Mod_Surv6_CA)$coef[, 1] + summary(Mod_Surv6_CA)$coef[, 3])
+exp(summary(Mod_Surv6_CA)$coef[, 1] - 1.96*summary(Mod_Surv6_CA)$coef[, 3])
+exp(summary(Mod_Surv6_CA)$coef[, 1] + 1.96*summary(Mod_Surv6_CA)$coef[, 3])
 
 # Examine diagnostics of reduced model; looks good
 cox.zph(Mod_Surv2_CA)
